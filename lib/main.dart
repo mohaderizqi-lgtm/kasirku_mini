@@ -102,31 +102,24 @@
 // }
 
 // Pertemuan 9
-import 'package:intl/intl.dart';
-import 'models/models.dart';
-
-void main() {
-  final rupiah = NumberFormat.currency(
-      locale: 'id_ID', symbol: 'Rp', decimalDigits: 0);
-  final nasi =
-  ProdukMakanan.restok('MKN001', 'Nasi Goreng', 15000, 10);
-  print('${nasi.nama}: ${rupiah.format(nasi.harga)}'); // ?
-  print(rupiah.format(1250000));                      // ?
-}
+// import 'package:intl/intl.dart';
+// import 'models/models.dart';
+//
+// void main() {
+//   final rupiah = NumberFormat.currency(
+//       locale: 'id_ID', symbol: 'Rp', decimalDigits: 0);
+//   final nasi =
+//   ProdukMakanan.restok('MKN001', 'Nasi Goreng', 15000, 10);
+//   print('${nasi.nama}: ${rupiah.format(nasi.harga)}'); // ?
+//   print(rupiah.format(1250000));                      // ?
+// }
 
 // Pertemuan 10
+import 'models/exceptions.dart';
 import 'models/models.dart';
-
 void main() {
   final produk = ProdukMakanan.restok('MKN001', 'Nasi Goreng', 15000, 2);
-
-  // 1. Pembuktian Null Safety sebelum tambahStok dipanggil
-  print('Waktu restock awal: ${produk.waktuRestockTerakhir}'); // Output: null
-  print('Catatan awal: ${produk.catatan ?? 'Belum ada catatan'}'); // Output: Belum ada catatan
-
-  // 2. Uji coba Exception Handling (StokTidakCukupException)
-  final keranjang = Keranjang()..tambah(produk, jumlah: 5); // sengaja melebihi stok (stok hanya 2)
-
+  final keranjang = Keranjang()..tambah(produk, jumlah: 5); // sengaja melebihi stok
   try {
     final transaksi = keranjang.checkout();
     print('Checkout berhasil: ${transaksi.idTransaksi}');
@@ -135,12 +128,6 @@ void main() {
   } on KeranjangKosongException catch (e) {
     print('Gagal: ${e.pesan}');
   } finally {
-    // Blok ini tetap dieksekusi meskipun terjadi exception
-    print('Proses checkout selesai diproses.');
+    print('Proses checkout selesai diproses.'); // selalu jalan, berhasil atau gagal
   }
-
-  // 3. Uji coba setelah tambahStok dipanggil (field nullable terisi)
-  produk.tambahStok(10, 'Kiriman pagi dari dapur');
-  print('Waktu restock setelah diisi: ${produk.waktuRestockTerakhir}');
-  print('Catatan terbaru: ${produk.catatan ?? 'Belum ada catatan'}');
 }
